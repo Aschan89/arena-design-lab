@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161719">
+  <title>Arena Studies · PvP design gallery</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff643c'/%3E%3Cpath d='M5 26L11 6h17L20 12l5 6H11l-2 8Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/json" id="offline">[{"id":1,"title":"Pocket Parade","style":"Tabletop diorama","ui":"Toy scoreboard","mode":"Team CTF","summary":"A pair of stolen pennants gives every wind-up runner a speed boost. The chunky flip counter shows how close the team is to winning, while the little wallet belongs to you.","desktop":"assets/a/1d.webp","mobile":"assets/a/1m.webp"},{"id":2,"title":"Night Shift","style":"Rain-soaked sci-fi","ui":"Telemetry strips","mode":"Team CTF","summary":"Skate the roofline through neon rain. Thin, luminous readouts leave the middle clear for a carrier to pick out a route home, with only defensive moves available.","desktop":"assets/a/2d.webp","mobile":"assets/a/2m.webp"},{"id":3,"title":"Maple Run","style":"Ink and wash","ui":"Brushwork and seals","mode":"Free for all","summary":"Fox spirits race for a neutral banner in a quiet garden. A small ink leaderboard keeps the cost of spending visible: each point used for an upgrade also comes off your score.","desktop":"assets/a/3d.webp","mobile":"assets/a/3m.webp"},{"id":4,"title":"Kickflip Riot","style":"Cel-shaded comic","ui":"Sticker graphics","mode":"Team CTF","summary":"Paint trails turn a flag run into a chase you can read at a glance. A team vote puts the tradeoff on screen: spend from the shared score now or hold out for the win?","desktop":"assets/a/4d.webp","mobile":"assets/a/4m.webp"},{"id":5,"title":"The Escapement","style":"Clockwork fantasy","ui":"Brass instruments","mode":"Free for all","summary":"Wind-up beetles cut across the gears to claim a gold standard. The clock counts down while a brass rank plate tracks the points you can either spend or carry to the finish.","desktop":"assets/a/5d.webp","mobile":"assets/a/5m.webp"},{"id":6,"title":"Lantern Dash","style":"Festival risograph","ui":"Printed score tickets","mode":"Team CTF","summary":"Masked couriers sprint across rooftops under strings of lanterns. Two inks do most of the work: follow your team’s color to bank, or cut across the other color to intercept.","desktop":"assets/b/6d.webp","mobile":"assets/b/6m.webp"},{"id":7,"title":"Hadal Choir","style":"Underwater fantasy","ui":"Glass rings and sonar","mode":"Team CTF","summary":"Manta riders weave between sunken arches. Tiny paired pennants above the ruins track both flags for each side, while glowing wakes give away a carrier’s route.","desktop":"assets/b/7d.webp","mobile":"assets/b/7m.webp"},{"id":8,"title":"Afterimage","style":"Phosphor vector sport","ui":"Arcade readouts","mode":"Free for all","summary":"A single-color race for the center flag. Glowing trails show where rivals came from, and the ranking board makes the price of an upgrade painfully clear when it costs you the lead.","desktop":"assets/b/8d.webp","mobile":"assets/b/8m.webp"},{"id":9,"title":"Highpass Keep","style":"Painted Alpine fantasy","ui":"Heraldic shields","mode":"Team CTF","summary":"A badger knight is one dash from banking the red flag. The blue eagle on the arch matches the scoreboard crest, so even a first-time player knows which gate is home.","desktop":"assets/b/9d.webp","mobile":"assets/b/9m.webp"},{"id":10,"title":"Lost Folios","style":"Layered papercraft","ui":"Bookmarks and tarot","mode":"Free for all","summary":"Ghosts steal enchanted pages from the open book and slip back to their own doors. A bookmark ranks the players by unspent points. On phones, the spell cards fold down to two thumb buttons.","desktop":"assets/b/10d.webp","mobile":"assets/b/10m.webp"}]</script>
+  <script defer src="./gallery.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+    <symbol id="flag" viewBox="0 0 40 32"><path d="M1 30 10 2h7L8 30zm11-10 6-18h21L28 11l5 9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="2.5"/><path d="M11 19h2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="shell">
+    <div class="brand"><svg aria-hidden="true"><use href="#flag"/></svg>Arena Studies</div>
+    <span class="scope">PvP concept gallery</span>
+    <button id="rules">Game rules</button>
+    <button id="index" class="outline" disabled><svg aria-hidden="true"><use href="#grid"/></svg>All concepts</button>
+  </header>
+  <main class="shell">
+    <p id="status" role="status">Loading the gallery…</p>
+    <noscript>Please enable JavaScript to view the designs.</noscript>
+    <section id="gallery" hidden>
+      <div class="workspace">
+        <div class="heading" aria-live="polite">
+          <div class="meta"><span id="number"></span><span id="mode"></span></div>
+          <h1 id="title"></h1>
+        </div>
+        <div class="viewer">
+          <button id="frame" aria-label="Enlarge mockup"><img id="shot" alt=""></button>
+          <div class="tools">
+            <div class="switch" role="group" aria-label="Mockup device">
+              <button data-device="desktop"><svg aria-hidden="true"><use href="#desktop"/></svg>Desktop</button>
+              <button data-device="mobile"><svg aria-hidden="true"><use href="#phone"/></svg>Mobile</button>
+            </div>
+            <button id="expand" title="Enlarge mockup" aria-label="Enlarge mockup"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <div class="description">
+          <p id="summary"></p>
+          <dl><dt>Art direction</dt><dd id="style"></dd><dt>Interface</dt><dd id="ui"></dd></dl>
+        </div>
+        <div class="steps">
+          <button class="outline prev" aria-label="Previous concept"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="position"></span>
+          <button class="outline next" aria-label="Next concept"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <nav id="reel" aria-label="Concept thumbnails"></nav>
+      <footer><span>Visual mockups only · Not playable</span><span class="keys">← → &nbsp; Browse &nbsp; / &nbsp; D M &nbsp; Switch device</span></footer>
+    </section>
+  </main>
+  <dialog id="browse" aria-labelledby="browse-title">
+    <div class="bar"><h2 id="browse-title">All concepts</h2><button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="catalog"></div>
+  </dialog>
+  <dialog id="brief" aria-labelledby="brief-title">
+    <div class="bar"><h2 id="brief-title">Game rules</h2><button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <article>
+      <p>One top-down PvP game, ten visual directions. Up to 32 friends join by link or code, choose a name and a class, and play in real time.</p>
+      <h3>Two flags per team</h3>
+      <p>Steal one enemy flag per player. Carry both at once and everyone on your team moves faster. Enter your base to score instantly, even if your own flags are missing.</p>
+      <p>Carriers can defend but not attack. Only a knockout forces a drop. Touch your own dropped flag to return it home.</p>
+      <h3>Free for all</h3>
+      <p>Race to the center for neutral flags, then bring one back to your personal base. More players could mean more flags.</p>
+      <h3>Spend your lead</h3>
+      <p>Knockouts and captures earn points. Buy upgrades with your own points or vote to spend from the team treasury. Spending costs you progress toward winning. Upgrades last the whole match.</p>
+      <h3>Ten minutes on the clock</h3>
+      <p>Reach the target first or hold the most unspent points at time. A tie resets players to base for knockouts only. Upgrades stay, spending freezes. Teams race to 10 knockouts; in free for all, only tied leaders compete and one knockout wins.</p>
+      <h3>Controls</h3>
+      <p>Manual aim on desktop and phone, with light touch assistance and optional motion aiming on mobile.</p>
+    </article>
+  </dialog>
+  <dialog id="detail" aria-label="Enlarged mockup">
+    <div class="bar">
+      <strong id="caption"></strong>
+      <button id="other"></button><button id="zoom">Zoom in</button>
+      <button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="pan"><img id="large" alt=""></div>
+  </dialog>
+</body>
+</html>
